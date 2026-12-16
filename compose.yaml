@@ -1,5 +1,15 @@
+x-app-database-attributes: &app-database-attributes
+  image: postgres:${POSTGRES_VERSION:-19}-alpine
+  environment:
+    POSTGRES_DB: ${POSTGRES_DB:-astrobook-database}
+    POSTGRES_USER: ${POSTGRES_USER:-user}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+
 x-app-php-attributes: &app-php-attributes
-  image: ${IMAGES_PREFIX:-}app-php
+  image: ${IMAGES_PREFIX:-astrobook-}app-php
+  volumes:
+    - .:/var/www/app
+    - fpm-sock:/var/run/php
   restart: unless-stopped
   healthcheck:
     test: [ "CMD", "healthcheck" ]
@@ -7,26 +17,18 @@ x-app-php-attributes: &app-php-attributes
     timeout: 3s
     retries: 10
     start_period: 60s
-  depends_on:
-    app-database:
-      condition: service_healthy
-  command: ["php-fpm", "-F"]
-
-x-app-database-attributes: &app-database-attributes
-  image: postgres:${POSTGRES_VERSION:-18}-alpine
-  restart: unless-stopped
-  healthcheck:
-    test: [ "CMD", "pg_isready", "-d", "${POSTGRES_DB:-dbname}", "-U", "${POSTGRES_USER:-user}" ]
-    timeout: 5s
-    retries: 5
-    start_period: 60s
 
 x-app-nginx-attributes: &app-nginx-attributes
-  image: ${IMAGES_PREFIX:-}app-nginx
+  image: ${IMAGES_PREFIX:-astrobook-}app-nginx
   build:
     context: .
-    target: nginx_dev
+    target: nginx_base
   restart: unless-stopped
+  volumes:
+    - .docker/nginx/conf.d/proxy.conf:/etc/nginx/conf.d/proxy.conf
+    - .docker/nginx/conf.d/gzip.conf:/etc/nginx/conf.d/gzip.conf
+    - ./public:/var/www/app/public
+    - fpm-sock:/var/run/php
   depends_on:
     app-php:
       condition: service_healthy
@@ -36,11 +38,10 @@ x-app-nginx-attributes: &app-nginx-attributes
     timeout: 5s
     retries: 5
 
-x-app-mailer-attributes: &app-mailer-attributes
-  image: axllent/mailpit
-
 services:
   app-php: *app-php-attributes
-  app-database: *app-database-attributes
   app-nginx: *app-nginx-attributes
-  app-mailer: *app-mailer-attributes
+  app-database: *app-database-attributes
+
+volumes:
+  fpm-sock:

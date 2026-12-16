@@ -20,7 +20,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->set('env(APP_ENV)', 'dev')
         ->set('env(APP_SECRET)', '634ce8ec464ffdac781c6c986e1b4769')
         ->set('env(APP_SHARE_DIR)', 'var/share')
-        ->set('env(DATABASE_URL)', 'postgresql://user:password@app-database:5432/dbname?serverVersion=18&charset=utf8')
+        ->set('env(DATABASE_URL)', 'postgresql://user:password@app-database:5432/astrobook-database?serverVersion=19&charset=utf8')
         ->set('env(CORS_ALLOW_ORIGIN)', '^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$')
         ->set('env(JWT_SECRET_KEY)', sprintf('%s/%s', param('kernel.project_dir'), 'config/jwt/private.pem'))
         ->set('env(JWT_PUBLIC_KEY)', sprintf('%s/%s', param('kernel.project_dir'), 'config/jwt/public.pem'))
