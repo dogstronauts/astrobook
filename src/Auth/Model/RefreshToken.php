@@ -33,14 +33,18 @@ class RefreshToken extends AbstractRefreshToken
     #[ORM\Column(type: UlidType::NAME)]
     #[ORM\CustomIdGenerator(class: UlidGenerator::class)]
     #[ORM\GeneratedValue('CUSTOM')]
-    public $id;
+    #[\Override]
+    public string|int|null $id = null;
 
     #[ORM\Column(type: Types::STRING, length: 255)]
-    public $refreshToken;
+    #[\Override]
+    public ?string $refreshToken = null;
 
     #[ORM\Column(name: 'identifier', type: Types::STRING, length: 128)]
-    public $username;
+    #[\Override]
+    public ?string $username = null;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
-    public $valid;
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[\Override]
+    public ?\DateTimeInterface $valid = null;
 }

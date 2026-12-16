@@ -21,8 +21,6 @@ return static function (ContainerConfigurator $containerConfigurator): void {
             'profiling_collect_backtrace' => param('kernel.debug'),
         ],
         'orm' => [
-            'auto_generate_proxy_classes' => true,
-            'enable_lazy_ghost_objects' => true,
             'validate_xml_mapping' => true,
             'enable_native_lazy_objects' => true,
             'naming_strategy' => 'doctrine.orm.naming_strategy.underscore_number_aware',
