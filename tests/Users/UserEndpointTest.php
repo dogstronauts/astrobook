@@ -31,7 +31,7 @@ final class UserEndpointTest extends KernelTestCase
         UserFactory::createMany(3);
 
         $this->browser()
-            ->actingAs($this->createUser())
+            ->actingAs($this->createUser(roles: ['ROLE_PLATFORM']))
             ->get('/users')
             ->assertJson()
             ->assertStatus(Response::HTTP_OK)
@@ -55,7 +55,7 @@ final class UserEndpointTest extends KernelTestCase
     #[Group('get-users-endpoints-success')]
     public function testGetSuccess(): void
     {
-        $user = $this->createUser();
+        $user = $this->createUser(roles: ['ROLE_PLATFORM']);
 
         $userIri = $this->getIriFromResource($user);
 
@@ -76,7 +76,7 @@ final class UserEndpointTest extends KernelTestCase
     public function testPostSuccess(): void
     {
         $this->browser()
-            ->actingAs($this->createUser())
+            ->actingAs($this->createUser(roles: ['ROLE_PLATFORM']))
             ->post('/users', [
                 'json' => [
                     'identifier' => 'john@doe',
@@ -97,7 +97,7 @@ final class UserEndpointTest extends KernelTestCase
     #[Group('patch-users-endpoints-success')]
     public function testPatchSuccess(): void
     {
-        $user = $this->createUser();
+        $user = $this->createUser(roles: ['ROLE_PLATFORM']);
 
         $userIri = $this->getIriFromResource($user);
 
@@ -126,7 +126,7 @@ final class UserEndpointTest extends KernelTestCase
     #[Group('delete-users-endpoints-success')]
     public function testDeleteSuccess(): void
     {
-        $user = $this->createUser();
+        $user = $this->createUser(roles: ['ROLE_PLATFORM']);
 
         $userIri = $this->getIriFromResource($user);
 

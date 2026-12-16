@@ -40,6 +40,7 @@ use Symfony\Component\Validator\Constraints\PasswordStrength;
     normalizationContext: ['groups' => ['user:read']],
     denormalizationContext: ['groups' => ['user:write']],
     processor: UserProcessor::class,
+    security: "is_granted('ROLE_PLATFORM')",
 )]
 class User implements UserInterface, PasswordAuthenticatedUserInterface, SoftDeletableInterface
 {
