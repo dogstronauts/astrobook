@@ -31,8 +31,8 @@
         "php": ">=8.5",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "api-platform/doctrine-orm": "^4.4",
-        "api-platform/symfony": "^4.4",
+        "api-platform/doctrine-orm": "^4.4.13",
+        "api-platform/symfony": "^4.4.13",
         "doctrine/dbal": "^4.6",
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^3.7",
@@ -77,17 +77,17 @@
         "doctrine/doctrine-fixtures-bundle": "^4.3.1",
         "friendsofphp/php-cs-fixer": "^3.95.33",
         "mtdowling/jmespath.php": "^2.11",
-        "phpstan/phpstan": "^2.4",
-        "phpstan/phpstan-doctrine": "^2.1.9",
+        "phpstan/phpstan": "^2.4.1",
+        "phpstan/phpstan-doctrine": "^2.1.10",
         "phpstan/phpstan-symfony": "^2.1.3",
-        "phpunit/phpunit": "^12.5.50",
-        "rector/rector": "^2.9.6",
+        "phpunit/phpunit": "^12.5.52",
+        "rector/rector": "^2.9.8",
         "symfony/maker-bundle": "^1.68",
         "symfony/stopwatch": "8.2.*",
         "symfony/web-profiler-bundle": "8.2.*",
         "symplify/config-transformer": "^12.5",
         "zenstruck/browser": ">=1.16",
-        "zenstruck/foundry": "^2.17.1"
+        "zenstruck/foundry": "^2.18.0"
     },
     "config": {
         "allow-plugins": {
